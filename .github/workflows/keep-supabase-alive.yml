@@ -1,0 +1,29 @@
+name: Keep Supabase Projects Active
+
+on:
+  schedule:
+    # Berjalan setiap 3 hari pada pukul 08:00 UTC (16:00 WITA)
+    - cron: '0 8 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Proyek 1 (smkn8wajo)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY_1 }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY_1 }}" \
+            "${{ secrets.SUPABASE_URL_1 }}/rest/v1/")
+          echo "Status smkn8wajo: $STATUS"
+          if [ "$STATUS" -ge 400 ]; then exit 1; fi
+
+      - name: Ping Proyek 2 (UPT SMKN 8 WAJO)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY_2 }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY_2 }}" \
+            "${{ secrets.SUPABASE_URL_2 }}/rest/v1/")
+          echo "Status UPT SMKN 8 WAJO: $STATUS"
+          if [ "$STATUS" -ge 400 ]; then exit 1; fi
