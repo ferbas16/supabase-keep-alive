@@ -2,6 +2,7 @@ name: Keep Supabase Projects Active
 
 on:
   schedule:
+    # Berjalan setiap 3 hari pada pukul 08:00 UTC (16:00 WITA)
     - cron: '0 8 */3 * *'
   workflow_dispatch:
 
@@ -9,24 +10,13 @@ jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Proyek 1 (smkn8wajo)
+      - name: Ping Proyek Edukasi BK
         run: |
           URL="${{ secrets.SUPABASE_URL_1 }}"
           URL="${URL%/}"
-          STATUS=$(curl -s -o response1.txt -w "%{http_code}" \
+          STATUS=$(curl -s -o response.txt -w "%{http_code}" \
             -H "apikey: ${{ secrets.SUPABASE_KEY_1 }}" \
-            "$URL/rest/v1/")
-          echo "Status smkn8wajo: $STATUS"
-          cat response1.txt
-          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then exit 1; fi
-
-      - name: Ping Proyek 2 (UPT SMKN 8 WAJO)
-        run: |
-          URL="${{ secrets.SUPABASE_URL_2 }}"
-          URL="${URL%/}"
-          STATUS=$(curl -s -o response2.txt -w "%{http_code}" \
-            -H "apikey: ${{ secrets.SUPABASE_KEY_2 }}" \
-            "$URL/rest/v1/")
-          echo "Status UPT SMKN 8 WAJO: $STATUS"
-          cat response2.txt
+            "$URL/auth/v1/health")
+          echo "Status Edukasi BK: $STATUS"
+          cat response.txt
           if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then exit 1; fi
